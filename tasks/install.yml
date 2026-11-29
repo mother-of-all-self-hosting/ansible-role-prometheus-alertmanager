@@ -98,5 +98,7 @@
         or prometheus_alertmanager_config_file_result.changed | default(false)
         or prometheus_alertmanager_container_image_pull_result_ansible_module.changed | default(false)
         or prometheus_alertmanager_container_image_pull_result_command.changed | default(false)
+        or prometheus_alertmanager_network_creation_result_ansible_module.changed | default(false)
+        or prometheus_alertmanager_network_creation_result_command.changed | default(false)
         or prometheus_alertmanager_systemd_service_result.changed | default(false)
       }}
