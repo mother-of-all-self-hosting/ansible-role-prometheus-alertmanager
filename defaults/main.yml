@@ -34,7 +34,7 @@ prometheus_alertmanager_hostname: ""
 prometheus_alertmanager_path_prefix: /metrics/alertmanager
 
 prometheus_alertmanager_container_image: "{{ prometheus_alertmanager_container_image_registry_prefix }}prom/alertmanager:{{ prometheus_alertmanager_container_image_tag }}"
-prometheus_alertmanager_container_image_tag: "{{ prometheus_alertmanager_version }}"
+prometheus_alertmanager_container_image_tag: "{{ prometheus_alertmanager_version }}-distroless"
 prometheus_alertmanager_container_image_registry_prefix: "{{ prometheus_alertmanager_container_image_registry_prefix_upstream }}"
 prometheus_alertmanager_container_image_registry_prefix_upstream: "{{ prometheus_alertmanager_container_image_registry_prefix_upstream_default }}"
 prometheus_alertmanager_container_image_registry_prefix_upstream_default: docker.io/
