@@ -33,6 +33,13 @@
     - prometheus_alertmanager_uid
     - prometheus_alertmanager_gid
 
+- name: Fail if Prometheus Alertmanager architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ prometheus_alertmanager_architecture }}`) which is not currently supported.
+      This Prometheus Alertmanager role also does not support self-building yet, so it's not possible to make use of it.
+  when: "prometheus_alertmanager_architecture not in ['amd64', 'arm32', 'arm64', 'ppc64le', 's390x']"
+
 # Alertmanager validates its configuration file at startup and exits when it
 # does not hold up, before it ever binds its web listener. With `Restart=always`
 # on the systemd unit, that turns into a container which restarts forever while
