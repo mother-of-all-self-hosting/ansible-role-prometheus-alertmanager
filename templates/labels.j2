@@ -22,6 +22,20 @@ traefik.http.middlewares.{{ prometheus_alertmanager_identifier }}-auth.basicauth
 traefik.http.middlewares.{{ prometheus_alertmanager_identifier }}-strip-prefix.stripprefix.prefixes={{ prometheus_alertmanager_path_prefix }}
 {% set middlewares = middlewares + [prometheus_alertmanager_identifier + '-strip-prefix@docker'] %}
 
+{% if prometheus_alertmanager_container_labels_traefik_metrics_additional_request_headers.keys() | length > 0 %}
+{% for name, value in prometheus_alertmanager_container_labels_traefik_metrics_additional_request_headers.items() %}
+traefik.http.middlewares.{{ prometheus_alertmanager_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [prometheus_alertmanager_identifier + '-add-request-headers'] %}
+{% endif %}
+
+{% if prometheus_alertmanager_container_labels_traefik_metrics_additional_response_headers.keys() | length > 0 %}
+{% for name, value in prometheus_alertmanager_container_labels_traefik_metrics_additional_response_headers.items() %}
+traefik.http.middlewares.{{ prometheus_alertmanager_identifier }}-add-response-headers.headers.customresponseheaders.{{ name }}={{ value }}
+{% endfor %}
+{% set middlewares = middlewares + [prometheus_alertmanager_identifier + '-add-response-headers'] %}
+{% endif %}
+
 traefik.http.routers.{{ prometheus_alertmanager_identifier }}.rule={{ prometheus_alertmanager_container_labels_traefik_metrics_rule }}
 {% if middlewares | length > 0 %}
 traefik.http.routers.{{ prometheus_alertmanager_identifier }}.middlewares={{ middlewares | join(',') }}
