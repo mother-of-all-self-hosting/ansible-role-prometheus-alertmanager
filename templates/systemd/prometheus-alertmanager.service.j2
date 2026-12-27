@@ -38,6 +38,9 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --label-file={{ prometheus_alertmanager_base_path }}/labels \
       --mount type=bind,src={{ prometheus_alertmanager_config_path }},dst=/etc/alertmanager \
       --mount type=bind,src={{ prometheus_alertmanager_data_path }},dst=/alertmanager \
+      {% for volume in prometheus_alertmanager_container_additional_volumes %}
+      --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options | default('') else '' }} \
+      {% endfor %}
       {% for arg in prometheus_alertmanager_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
