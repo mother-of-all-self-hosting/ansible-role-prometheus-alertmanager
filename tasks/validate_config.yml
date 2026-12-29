@@ -23,7 +23,7 @@
       Your configuration contains a variable, which now has a different name.
       Please rename all `prometheus_alertmanager_container_labels_metrics_*` variables to `prometheus_alertmanager_container_labels_traefik_metrics_*` on your configuration file (vars.yml).
 
-      The following variables in your configuration need to be renamed: {{ lookup('ansible.builtin.varnames', '^prometheus_alertmanager_container_labels_traefik_.+', wantlist=True) | join(', ') }}
+      The following variables in your configuration need to be renamed: {{ lookup('ansible.builtin.varnames', '^prometheus_alertmanager_container_labels_metrics_.+', wantlist=True) | join(', ') }}
   when: "lookup('ansible.builtin.varnames', '^prometheus_alertmanager_container_labels_metrics_.+', wantlist=True) | length > 0"
 
 - name: Fail if required Prometheus Alertmanager settings not defined
